@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jornada do contato · Fluxo Mkt4edu</title>
+<style>
+  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
+       font-family:Poppins,-apple-system,BlinkMacSystemFont,sans-serif;color:#231F20;background:#EEEEEE}
+  .c{text-align:center}
+  .r{width:34px;height:34px;border:3px solid #F7B5DC;border-top-color:#FC019B;border-radius:50%;
+     margin:0 auto 14px;animation:g 0.9s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  p{margin:0;font-size:14px;color:#646464}
+</style>
+</head>
+<body>
+<div class="c"><div class="r" id="r"></div><p id="m">Lendo a jornada no HubSpot…</p></div>
+<script>
+// Carregador da tela de jornada. Esta página não guarda dado nenhum:
+// o link traz um token assinado (vale 10 min) e os dados vêm do servidor da Mkt4edu.
+(async () => {
+  const m = document.getElementById('m');
+  const t = new URLSearchParams(location.search).get('t');
+  const falha = (txt) => { document.getElementById('r').style.display = 'none'; m.textContent = txt; };
+  if (!t) return falha('Link sem token. Abra pelo botão Ver jornada no HubSpot.');
+  try {
+    const r = await fetch('https://rydvalspdacexejemyts.supabase.co/functions/v1/jornada-contato/dados?t=' + encodeURIComponent(t));
+    const d = await r.json();
+    if (!r.ok || !d.html) return falha(d.erro || ('Erro ' + r.status));
+    document.open(); document.write(d.html); document.close();
+  } catch (e) {
+    falha('Não deu para ler a jornada: ' + e.message);
+  }
+})();
+</script>
+</body>
+</html>
